@@ -153,6 +153,10 @@
             transition: all 0.15s;
         }
 
+        .pill-btn:hover {
+            background: #e2e8f0;
+        }
+
         .pill-btn.active {
             background: #0f172a;
             color: white;
@@ -180,9 +184,18 @@
             padding: 0 24px;
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
             gap: 10px;
             font-size: 0.85rem;
             color: var(--text-muted);
+        }
+
+        .stats-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
         }
 
         .stat-chip {
@@ -190,6 +203,189 @@
             border: 1px solid #e2e8f0;
             padding: 4px 10px;
             border-radius: 8px;
+        }
+
+        .quick-select-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .selection-hint {
+            font-size: 0.82rem;
+            color: #475569;
+        }
+
+        .mini-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: var(--text-dark);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .mini-btn:hover {
+            background: #e2e8f0;
+        }
+
+        /* =========================================
+           PANEL FÜR EIGENE AUSWAHL (NUR BILDSCHIRM)
+           ========================================= */
+        .custom-panel {
+            display: none;
+            max-width: 1100px;
+            margin: 16px auto 0 auto;
+            padding: 0 24px;
+        }
+
+        body.mode-custom .custom-panel {
+            display: block;
+        }
+
+        .custom-panel-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        .custom-panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .custom-panel-header h2 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #0f172a;
+        }
+
+        .custom-table-wrap {
+            overflow-x: auto;
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .custom-table th,
+        .custom-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: center;
+        }
+
+        .custom-table th:first-child,
+        .custom-table td:first-child {
+            text-align: left;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .custom-table thead th {
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            color: #334155;
+            vertical-align: top;
+        }
+
+        .col-bulk-actions {
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .col-bulk-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 2px 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .col-bulk-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .note-label-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .qty-stepper {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 2px;
+        }
+
+        .qty-stepper button {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: transparent;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-stepper button:hover {
+            background: #e2e8f0;
+        }
+
+        .qty-stepper input {
+            width: 36px;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: #0f172a;
+            -moz-appearance: textfield;
+        }
+
+        .qty-stepper input::-webkit-outer-spin-button,
+        .qty-stepper input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .qty-stepper.is-zero {
+            opacity: 0.55;
         }
 
         /* =========================================
@@ -204,6 +400,13 @@
             border-radius: 8px;
         }
 
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
         .section-block {
             margin-bottom: 10mm;
         }
@@ -212,11 +415,26 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
             border-bottom: 1.5px solid #e2e8f0;
             padding-bottom: 2mm;
             margin-bottom: 4mm;
             break-after: avoid;
             page-break-after: avoid;
+        }
+
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-check {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #2563eb;
         }
 
         .section-header h2 {
@@ -255,6 +473,36 @@
             break-inside: avoid;
             page-break-inside: avoid;
             overflow: hidden;
+            user-select: none;
+        }
+
+        .card.selectable {
+            cursor: pointer;
+            transition: opacity 0.15s, filter 0.15s, box-shadow 0.15s;
+        }
+
+        .card.selectable:hover {
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+        }
+
+        .card.excluded {
+            opacity: 0.28;
+            filter: grayscale(70%);
+        }
+
+        .card.excluded::after {
+            content: "✕";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24pt;
+            font-weight: 900;
+            color: #dc2626;
+            background: rgba(255, 255, 255, 0.35);
+            z-index: 5;
+            pointer-events: none;
         }
 
         body.no-cut-guides .card {
@@ -582,7 +830,9 @@
                 background: white;
             }
             .toolbar,
-            .stats-bar {
+            .stats-bar,
+            .custom-panel,
+            .no-print {
                 display: none !important;
             }
             .sheet-container {
@@ -594,6 +844,13 @@
             }
             .section-block {
                 margin-bottom: 6mm;
+            }
+            .section-block.section-empty-print,
+            .card.excluded {
+                display: none !important;
+            }
+            .card.selectable:hover {
+                box-shadow: none;
             }
         }
     </style>
@@ -618,6 +875,7 @@
                 <div class="control-group">
                     <button class="pill-btn active" id="modeCatalog" onclick="setDeckMode('catalog')">Kompletter Katalog (je 1 Karte)</button>
                     <button class="pill-btn" id="modePlayable" onclick="setDeckMode('playable')">Spielbares Deck (mit Kopien)</button>
+                    <button class="pill-btn" id="modeCustom" onclick="setDeckMode('custom')">🎛️ Eigene Auswahl</button>
                     <button class="pill-btn" id="modeBoard" onclick="setDeckMode('board')">📐 Fotoraster</button>
                 </div>
 
@@ -648,6 +906,8 @@
         </div>
     </header>
 
+    <section class="custom-panel" id="customPanel"></section>
+
     <div class="stats-bar" id="statsBar"></div>
 
     <main class="sheet-container" id="deckContainer"></main>
@@ -665,11 +925,13 @@
             { id: 'C2', name: 'C⬆', color: '#ff3333', textColor: '#ffffff' }
         ];
 
-        const REST = { id: 'REST', name: '—', color: '#e2e8f0', textColor: '#64748b', isRest: true };
+        const REST = { id: 'REST', name: '—', label: 'Pause', color: '#e2e8f0', textColor: '#64748b', isRest: true };
+        const ALL_ITEMS = [...NOTES, REST];
 
         const SECTIONS = [
             {
                 key: 'eighth',
+                shortLabel: '♪ Achtel (½)',
                 title: '1. Achtelnoten — Halbe Karten (½ Schlag)',
                 subtitle: '22 × 64 mm · Kombiniere zwei halbe Karten für alle 81 möglichen Kombinationen',
                 durClass: 'dur-05',
@@ -683,6 +945,7 @@
             },
             {
                 key: 'quarter',
+                shortLabel: '♩ Viertel (1)',
                 title: '2. Viertelnoten — Standardkarten (1 Schlag)',
                 subtitle: '44 × 64 mm · Grundeinheit des Taktes',
                 durClass: 'dur-1',
@@ -696,6 +959,7 @@
             },
             {
                 key: 'half',
+                shortLabel: '𝅗𝅥 Halbe (2)',
                 title: '3. Halbe Noten — Doppelte Karten (2 Schläge)',
                 subtitle: '88 × 64 mm · Entspricht 2 Viertelnoten hintereinander',
                 durClass: 'dur-2',
@@ -709,6 +973,7 @@
             },
             {
                 key: 'whole',
+                shortLabel: '𝅝 Ganze (4)',
                 title: '4. Ganze Noten — Vierfache Karten (4 Schläge)',
                 subtitle: '176 × 64 mm · Füllt einen kompletten 4/4-Takt',
                 durClass: 'dur-4',
@@ -726,6 +991,37 @@
         let boardBeats = 4;
         let boardRows = 2;
 
+        // Ausgeschlossene Einzelkarten im Katalog- und Spielbares-Deck-Modus
+        const excludedByMode = {
+            catalog: new Set(),
+            playable: new Set()
+        };
+
+        // Individuelle Kopienanzahl pro Dauer und Note im Modus "Eigene Auswahl"
+        const customCounts = {};
+        function initCustomCounts(preset = 'catalog') {
+            SECTIONS.forEach(section => {
+                customCounts[section.key] = {};
+                NOTES.forEach(note => {
+                    if (preset === 'zero') {
+                        customCounts[section.key][note.id] = 0;
+                    } else if (preset === 'playable') {
+                        customCounts[section.key][note.id] = section.playableCopies;
+                    } else {
+                        customCounts[section.key][note.id] = 1;
+                    }
+                });
+                if (preset === 'zero') {
+                    customCounts[section.key].REST = 0;
+                } else if (preset === 'playable') {
+                    customCounts[section.key].REST = section.playableRestCopies;
+                } else {
+                    customCounts[section.key].REST = section.includeRest ? 1 : 0;
+                }
+            });
+        }
+        initCustomCounts('zero');
+
         function toggleBodyClass(className, add) {
             document.body.classList.toggle(className, add);
         }
@@ -733,9 +1029,15 @@
         function setDeckMode(mode) {
             currentMode = mode;
             document.body.classList.toggle('mode-board', mode === 'board');
+            document.body.classList.toggle('mode-custom', mode === 'custom');
             document.getElementById('modeCatalog').classList.toggle('active', mode === 'catalog');
             document.getElementById('modePlayable').classList.toggle('active', mode === 'playable');
+            document.getElementById('modeCustom').classList.toggle('active', mode === 'custom');
             document.getElementById('modeBoard').classList.toggle('active', mode === 'board');
+
+            if (mode === 'custom') {
+                renderCustomPanel();
+            }
             renderDeck();
         }
 
@@ -754,7 +1056,7 @@
             renderDeck();
         }
 
-        function createCardHTML(item, section) {
+        function createCardHTML(item, section, uid = '', isSelectable = false, isExcluded = false) {
             const isRest = Boolean(item.isRest);
             const symbol = isRest ? section.restSymbol : section.symbol;
             const displayLabel = isRest ? symbol : item.name;
@@ -779,8 +1081,12 @@
                 ? `<div class="corner bottom-right"><span class="symbol-badge">${symbol}</span></div>`
                 : `<div class="corner bottom-right"><span class="corner-letter">${cornerLabel}</span><span class="symbol-badge">${symbol}</span></div>`;
 
+            const selectableAttrs = isSelectable
+                ? `data-uid="${uid}" data-section="${section.key}" onclick="toggleCardSelection('${uid}')" title="Klicken zum Auswählen / Ausschließen"`
+                : '';
+
             return `
-                <div class="card ${section.durClass} ${isRest ? 'is-rest' : ''}">
+                <div class="card ${section.durClass} ${isRest ? 'is-rest' : ''} ${isSelectable ? 'selectable' : ''} ${isExcluded ? 'excluded' : ''}" ${selectableAttrs}>
                     ${guidesHTML}
                     ${topCorner}
                     <div class="note-shape" style="background-color: ${item.color}; color: ${item.textColor};">
@@ -792,6 +1098,217 @@
             `;
         }
 
+        /* =========================================
+           DIREKTAUSWAHL (KATALOG / SPIELBARES DECK)
+           ========================================= */
+        function toggleCardSelection(uid) {
+            if (currentMode !== 'catalog' && currentMode !== 'playable') return;
+            const excludedSet = excludedByMode[currentMode];
+            if (excludedSet.has(uid)) {
+                excludedSet.delete(uid);
+            } else {
+                excludedSet.add(uid);
+            }
+            syncSelectionUI();
+        }
+
+        function toggleSectionSelection(sectionKey, selectAll) {
+            if (currentMode !== 'catalog' && currentMode !== 'playable') return;
+            const excludedSet = excludedByMode[currentMode];
+            const cards = document.querySelectorAll(`.card.selectable[data-section="${sectionKey}"]`);
+            cards.forEach(card => {
+                const uid = card.dataset.uid;
+                if (selectAll) {
+                    excludedSet.delete(uid);
+                } else {
+                    excludedSet.add(uid);
+                }
+            });
+            syncSelectionUI();
+        }
+
+        function setAllCardsSelection(selectAll) {
+            if (currentMode !== 'catalog' && currentMode !== 'playable') return;
+            const excludedSet = excludedByMode[currentMode];
+            const cards = document.querySelectorAll('.card.selectable');
+            if (selectAll) {
+                excludedSet.clear();
+            } else {
+                cards.forEach(card => excludedSet.add(card.dataset.uid));
+            }
+            syncSelectionUI();
+        }
+
+        function syncSelectionUI() {
+            const excludedSet = excludedByMode[currentMode];
+            let totalAll = 0;
+            let totalSelected = 0;
+            const sectionCounts = [];
+
+            SECTIONS.forEach(section => {
+                const block = document.querySelector(`.section-block[data-section="${section.key}"]`);
+                if (!block) return;
+
+                const cards = block.querySelectorAll('.card.selectable');
+                let secSelected = 0;
+
+                cards.forEach(card => {
+                    const isExcluded = excludedSet.has(card.dataset.uid);
+                    card.classList.toggle('excluded', isExcluded);
+                    if (!isExcluded) secSelected++;
+                });
+
+                totalAll += cards.length;
+                totalSelected += secSelected;
+                block.classList.toggle('section-empty-print', secSelected === 0);
+
+                const checkbox = block.querySelector('.section-check');
+                if (checkbox) {
+                    checkbox.checked = secSelected === cards.length && cards.length > 0;
+                    checkbox.indeterminate = secSelected > 0 && secSelected < cards.length;
+                }
+
+                sectionCounts.push(`${section.title.split('—')[0].trim()}: <strong>${secSelected}/${cards.length}</strong>`);
+            });
+
+            const statsBar = document.getElementById('statsBar');
+            statsBar.innerHTML = `
+                <div class="stats-chips">
+                    <div class="stat-chip">Zum Drucken ausgewählt: <strong>${totalSelected} von ${totalAll} Karten</strong></div>
+                    ${sectionCounts.map(s => `<div class="stat-chip">${s}</div>`).join('')}
+                </div>
+                <div class="quick-select-actions">
+                    <span class="selection-hint">💡 Karte anklicken zum Ein-/Ausblenden</span>
+                    <button class="mini-btn" onclick="setAllCardsSelection(true)">Alle auswählen</button>
+                    <button class="mini-btn" onclick="setAllCardsSelection(false)">Keine auswählen</button>
+                </div>
+            `;
+        }
+
+        /* =========================================
+           EIGENE AUSWAHL (MENGE PRO KARTE)
+           ========================================= */
+        function loadCustomPreset(preset) {
+            initCustomCounts(preset);
+            renderCustomPanel();
+            renderDeck();
+        }
+
+        function changeCustomCount(sectionKey, itemId, delta) {
+            const current = customCounts[sectionKey][itemId] || 0;
+            const next = Math.max(0, Math.min(20, current + delta));
+            customCounts[sectionKey][itemId] = next;
+            updateCustomInputDOM(sectionKey, itemId, next);
+            renderDeck();
+        }
+
+        function setCustomCount(sectionKey, itemId, rawValue) {
+            const parsed = parseInt(rawValue, 10);
+            const next = isNaN(parsed) ? 0 : Math.max(0, Math.min(20, parsed));
+            customCounts[sectionKey][itemId] = next;
+            updateCustomInputDOM(sectionKey, itemId, next);
+            renderDeck();
+        }
+
+        function bulkSectionCustom(sectionKey, action) {
+            ALL_ITEMS.forEach(item => {
+                const current = customCounts[sectionKey][item.id] || 0;
+                let next = current;
+                if (action === 'zero') next = 0;
+                if (action === 'inc') next = Math.min(20, current + 1);
+                if (action === 'dec') next = Math.max(0, current - 1);
+                customCounts[sectionKey][item.id] = next;
+                updateCustomInputDOM(sectionKey, item.id, next);
+            });
+            renderDeck();
+        }
+
+        function updateCustomInputDOM(sectionKey, itemId, value) {
+            const input = document.getElementById(`qty-${sectionKey}-${itemId}`);
+            if (input) {
+                input.value = value;
+                input.parentElement.classList.toggle('is-zero', value === 0);
+            }
+        }
+
+        function renderCustomPanel() {
+            const panel = document.getElementById('customPanel');
+            const headerCols = SECTIONS.map(sec => `
+                <th>
+                    <div>${sec.shortLabel}</div>
+                    <div class="col-bulk-actions">
+                        <button class="col-bulk-btn" onclick="bulkSectionCustom('${sec.key}', 'dec')" title="Alle -1">−1</button>
+                        <button class="col-bulk-btn" onclick="bulkSectionCustom('${sec.key}', 'inc')" title="Alle +1">+1</button>
+                        <button class="col-bulk-btn" onclick="bulkSectionCustom('${sec.key}', 'zero')" title="Alle auf 0">0</button>
+                    </div>
+                </th>
+            `).join('');
+
+            const bodyRows = ALL_ITEMS.map(item => {
+                const labelText = item.isRest ? 'Pause (—)' : item.name;
+                const cells = SECTIONS.map(sec => {
+                    const qty = customCounts[sec.key][item.id] || 0;
+                    return `
+                        <td>
+                            <div class="qty-stepper ${qty === 0 ? 'is-zero' : ''}">
+                                <button type="button" onclick="changeCustomCount('${sec.key}', '${item.id}', -1)">−</button>
+                                <input
+                                    id="qty-${sec.key}-${item.id}"
+                                    type="number"
+                                    min="0"
+                                    max="20"
+                                    value="${qty}"
+                                    onchange="setCustomCount('${sec.key}', '${item.id}', this.value)"
+                                >
+                                <button type="button" onclick="changeCustomCount('${sec.key}', '${item.id}', 1)">+</button>
+                            </div>
+                        </td>
+                    `;
+                }).join('');
+
+                return `
+                    <tr>
+                        <td>
+                            <span class="note-label-cell">
+                                <span class="note-dot" style="background-color: ${item.color};"></span>
+                                ${labelText}
+                            </span>
+                        </td>
+                        ${cells}
+                    </tr>
+                `;
+            }).join('');
+
+            panel.innerHTML = `
+                <div class="custom-panel-card">
+                    <div class="custom-panel-header">
+                        <h2>🎛️ Karten individuell zum Drucken auswählen</h2>
+                        <div class="control-group">
+                            <button class="mini-btn" onclick="loadCustomPreset('catalog')">Katalog laden (je 1)</button>
+                            <button class="mini-btn" onclick="loadCustomPreset('playable')">Spielbares Deck laden</button>
+                            <button class="mini-btn" onclick="loadCustomPreset('zero')">Alle auf 0 setzen</button>
+                        </div>
+                    </div>
+                    <div class="custom-table-wrap">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Note / Pause</th>
+                                    ${headerCols}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${bodyRows}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================
+           FOTORASTER
+           ========================================= */
         function renderPhotoGrid(container, statsBar) {
             const widthMm = boardBeats * 44;
             const heightMm = boardRows * 64 + (boardRows - 1) * 5;
@@ -844,12 +1361,17 @@
             `;
 
             statsBar.innerHTML = `
-                <div class="stat-chip">Taktart: <strong>${boardBeats}/4</strong></div>
-                <div class="stat-chip">Reihen: <strong>${boardRows}</strong></div>
-                <div class="stat-chip">Originalgröße: <strong>${widthMm} × ${heightMm} mm</strong> (passt auf 1 DIN-A4-Blatt)</div>
+                <div class="stats-chips">
+                    <div class="stat-chip">Taktart: <strong>${boardBeats}/4</strong></div>
+                    <div class="stat-chip">Reihen: <strong>${boardRows}</strong></div>
+                    <div class="stat-chip">Originalgröße: <strong>${widthMm} × ${heightMm} mm</strong> (passt auf 1 DIN-A4-Blatt)</div>
+                </div>
             `;
         }
 
+        /* =========================================
+           HAUPT-RENDERING
+           ========================================= */
         function renderDeck() {
             const container = document.getElementById('deckContainer');
             const statsBar = document.getElementById('statsBar');
@@ -860,12 +1382,62 @@
                 return;
             }
 
-            let totalCards = 0;
-            const sectionCounts = [];
+            if (currentMode === 'custom') {
+                let totalCards = 0;
+                const sectionCounts = [];
+
+                SECTIONS.forEach(section => {
+                    const itemsToRender = [];
+                    ALL_ITEMS.forEach(item => {
+                        const qty = customCounts[section.key][item.id] || 0;
+                        for (let c = 0; c < qty; c++) {
+                            itemsToRender.push(item);
+                        }
+                    });
+
+                    totalCards += itemsToRender.length;
+                    sectionCounts.push(`${section.title.split('—')[0].trim()}: <strong>${itemsToRender.length}</strong>`);
+
+                    if (itemsToRender.length === 0) return;
+
+                    const block = document.createElement('section');
+                    block.className = 'section-block';
+                    block.innerHTML = `
+                        <div class="section-header">
+                            <h2>${section.title}</h2>
+                            <span>${section.subtitle}</span>
+                        </div>
+                        <div class="cards-flow">
+                            ${itemsToRender.map(item => createCardHTML(item, section)).join('')}
+                        </div>
+                    `;
+                    container.appendChild(block);
+                });
+
+                if (totalCards === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            Keine Karten ausgewählt. Erhöhe oben die Anzahl bei den gewünschten Karten, um sie hier als Druckvorschau zu sehen.
+                        </div>
+                    `;
+                }
+
+                statsBar.innerHTML = `
+                    <div class="stats-chips">
+                        <div class="stat-chip">Zum Drucken ausgewählt: <strong>${totalCards} Karten</strong></div>
+                        ${sectionCounts.map(s => `<div class="stat-chip">${s}</div>`).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            // Modus: 'catalog' oder 'playable' (mit Einzelkarten-Auswahl)
+            const excludedSet = excludedByMode[currentMode];
 
             SECTIONS.forEach(section => {
                 const block = document.createElement('section');
                 block.className = 'section-block';
+                block.dataset.section = section.key;
 
                 const itemsToRender = [];
                 const noteCopies = currentMode === 'catalog' ? 1 : section.playableCopies;
@@ -873,34 +1445,39 @@
 
                 NOTES.forEach(note => {
                     for (let c = 0; c < noteCopies; c++) {
-                        itemsToRender.push(note);
+                        itemsToRender.push({ item: note, uid: `${section.key}-${note.id}-${c}` });
                     }
                 });
 
                 for (let r = 0; r < restCopies; r++) {
-                    itemsToRender.push(REST);
+                    itemsToRender.push({ item: REST, uid: `${section.key}-REST-${r}` });
                 }
-
-                totalCards += itemsToRender.length;
-                sectionCounts.push(`${section.title.split('—')[0].trim()}: <strong>${itemsToRender.length}</strong>`);
 
                 block.innerHTML = `
                     <div class="section-header">
-                        <h2>${section.title}</h2>
+                        <div class="section-title-wrap">
+                            <input
+                                type="checkbox"
+                                class="section-check no-print"
+                                checked
+                                onchange="toggleSectionSelection('${section.key}', this.checked)"
+                                title="Ganze Gruppe auswählen / abwählen"
+                            >
+                            <h2>${section.title}</h2>
+                        </div>
                         <span>${section.subtitle}</span>
                     </div>
                     <div class="cards-flow">
-                        ${itemsToRender.map(item => createCardHTML(item, section)).join('')}
+                        ${itemsToRender.map(entry =>
+                            createCardHTML(entry.item, section, entry.uid, true, excludedSet.has(entry.uid))
+                        ).join('')}
                     </div>
                 `;
 
                 container.appendChild(block);
             });
 
-            statsBar.innerHTML = `
-                <div class="stat-chip">Gesamt auf dem Bildschirm: <strong>${totalCards} Karten</strong></div>
-                ${sectionCounts.map(s => `<div class="stat-chip">${s}</div>`).join('')}
-            `;
+            syncSelectionUI();
         }
 
         renderDeck();
